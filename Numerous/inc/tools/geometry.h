@@ -28,6 +28,7 @@ double vector_midpoint3(double p1x, double p1y, double p1z, double p2x, double p
 int cmd_area(int argc, char **argv);
 int cmd_perimeter(int argc, char **argv);
 int cmd_angle(int argc, char **argv);
+int cmd_angle3(int argc, char **argv);
 int cmd_midpoint(int argc, char **argv);
 
 void area_help(void);

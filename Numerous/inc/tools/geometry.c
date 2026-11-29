@@ -62,7 +62,31 @@ double angle_vector(double p1x, double p1y, double p2x, double p2y, enum eAngleU
     }
 }
 
-double angle_vector3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z, enum eAngleUnit unit);
+double angle_vector3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z, enum eAngleUnit unit)
+{
+    double dot = p1x * p2x + p1y * p2y + p1z * p2z;
+    double lenA = sqrt(p1x * p1x + p1y * p1y + p1z * p1z);
+    double lenB = sqrt(p2x * p2x + p2y * p2y + p2z * p2z);
+    double cosTheta = dot / (lenA * lenB);
+
+    // bounds check
+    if (cosTheta > 1.0) cosTheta = 1.0;
+    if (cosTheta < -1.0) cosTheta = -1.0;
+
+    double angleR = acos(cosTheta);
+
+    if (unit == ANGLE_DEG)
+    {
+        // convert to degrees
+        return angleR * 180.0 / M_PI;
+    }
+
+    else
+    {
+        // return radians
+        return angleR;
+    }
+}
 
 double vector_midpoint(double p1x, double p1y, double p2x, double p2y);
 double vector_midpoint3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z);
@@ -171,15 +195,18 @@ int cmd_angle(int argc, char **argv)
     // angle p1x p1y p2x p2y [unit] 4-5 args
     
     if (argc < 4) return E_ARGC;
-    double coords[4] = {0};
-    
-    for (int i = 0; i < 4; ++i)
+    bool angleSpec = argc == 5;
+
+    const int size = 4;
+    double coords[size];
+
+    for (int i = 0; i < size; ++i)
     {
         coords[i] = argvtod(argv[i]);
     }
 
     enum eAngleUnit unit = ANGLE_DEG;
-    if (argc == 5)
+    if (angleSpec == true)
     {
         if (strcmp(argv[4], "rad") == 0)
         {
@@ -193,6 +220,39 @@ int cmd_angle(int argc, char **argv)
     }
 
     double result = angle_vector(coords[0], coords[1], coords[2], coords[3], unit);
+    printf("%lf\n", result);
+    return 0;
+}
+
+int cmd_angle3(int argc, char **argv)
+{
+    // angle3 p1x p1y p1z p2x p2y p2z [unit]    6-7 args
+    if (argc < 6) return E_ARGC;
+    bool angleSpec = argc == 7;
+
+    const int size = 6;
+    double coords[size];
+
+    for (int i = 0; i < size; ++i)
+    {
+        coords[i] = argvtod(argv[i]);
+    }
+
+    enum eAngleUnit unit = ANGLE_DEG;
+    if (angleSpec == true)
+    {
+        if (strcmp(argv[6], "rad") == 0)
+        {
+            unit = ANGLE_RAD;
+        }
+
+        else
+        {
+            unit = ANGLE_DEG;
+        }
+    }
+
+    double result = angle_vector3(coords[0], coords[1], coords[2], coords[3], coords[4], coords[5], unit);
     printf("%lf\n", result);
     return 0;
 }
