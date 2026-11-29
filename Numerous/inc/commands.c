@@ -10,6 +10,7 @@ struct sCommand commands[COM_LAST] = {
 
 struct sCommand *find_command(char *command)
 {
+    // find the command in the global array of commands
     for (int i = 0; i < COM_LAST; ++i)
     {
         if (strcmp(commands[i].command, command) == 0)
@@ -18,5 +19,6 @@ struct sCommand *find_command(char *command)
         }
     }
 
+    // command not found
     return NULL;
 }

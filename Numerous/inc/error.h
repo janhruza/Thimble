@@ -8,6 +8,9 @@
 
 #include <limits.h>
 
+/**
+ * @brief   Representing all valid error codes.
+ */
 enum eErrorCodes
 {
     E_GENERIC   = INT_MIN,  // Generic error.
