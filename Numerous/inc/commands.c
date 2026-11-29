@@ -2,10 +2,12 @@
 #include <string.h>
 
 #include "tools/dist.h"
+#include "tools/geometry.h"
 
 struct sCommand commands[COM_LAST] = {
     { .command = "dist", .req_argc = 4, .action = dist_prog, .help = dist_help },
     { .command = "dist3", .req_argc = 6, .action = dist3_prog, .help = dist_help },
+    { .command = "area", .req_argc = 2, .action = cmd_area, .help = area_help },
 };
 
 struct sCommand *find_command(char *command)

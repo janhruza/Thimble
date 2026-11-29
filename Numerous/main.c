@@ -81,7 +81,7 @@ int main(int argc, char **argv)
                 return EXIT_SUCCESS;
             }
 
-            else if (nargc != command->req_argc)
+            else if (nargc < command->req_argc)
             {
                 fprintf(stderr, "%s: Invalid arguments. Command '%s' expects %d arguments.\n", argv[0], argv[1], command->req_argc);
                 return EXIT_FAILURE;

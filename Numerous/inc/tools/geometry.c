@@ -1,0 +1,153 @@
+#include "geometry.h"
+#include "../error.h"
+#include "../core.h"
+
+#include <math.h>
+#include <string.h>
+#include <stdio.h>
+
+double area_circle(double radius)
+{
+    return M_PI * pow(radius, 2);
+}
+
+double area_square(double side)
+{
+    return side * side;
+}
+
+double area_rect(double a, double b)
+{
+    return a * b;
+}
+
+double perimeter_circle(double radius)
+{
+    return 2 * M_PI * radius;
+}
+
+double perimeter_square(double side)
+{
+    return 4 * side;
+}
+
+double perimeter_rect(double a, double b)
+{
+    return 2 * (a + b);
+}
+
+double angle_vector(double p1x, double p1y, double p2x, double p2y, enum eAngleUnit unit)
+{
+    double dot = p1x * p2x + p1y * p2y;
+    double lenA = sqrt(p1x * p1x + p1y * p1y);
+    double lenB = sqrt(p2x * p2x + p2y * p2y);
+    double cosTheta = dot / (lenA * lenB);
+
+    // bounds check
+    if (cosTheta > 1.0) cosTheta = 1.0;
+    if (cosTheta < -1.0) cosTheta = -1.0;
+
+    double angleR = acos(cosTheta);
+
+    if (unit == ANGLE_DEG)
+    {
+        // convert to degrees
+        return angleR * 180.0 / M_PI;
+    }
+
+    else
+    {
+        // return radians
+        return angleR;
+    }
+}
+
+double angle_vector3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z, enum eAngleUnit unit);
+
+double vector_midpoint(double p1x, double p1y, double p2x, double p2y);
+double vector_midpoint3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z);
+
+int cmd_area(int argc, char **argv)
+{
+    // area circle radius       2 args
+    // area square side         2 args
+    // area rect sideA sideB    3 args
+
+    if (argc < 2) return E_ARGC;
+
+    // options: circle, square, rect
+    if (strcmp(argv[0], "circle") == 0)
+    {
+        double r = argvtod(argv[1]);
+        double result = area_circle(r);
+        printf("%lf\n", result);
+        return 0;
+    }
+
+    else if (strcmp(argv[0], "square") == 0)
+    {
+        double side = argvtod(argv[1]);
+        double result = area_square(side);
+        printf("%lf\n", result);
+        return 0;
+    }
+
+    else if (strcmp(argv[0], "rect") == 0)
+    {
+        if (argc != 3)
+        {
+            fprintf(stderr, "Rectangle needs two arguments: side A, sideB, but only sideA was provided.\n");
+            return E_ARGC;
+        }
+
+        double sideA = argvtod(argv[1]);
+        double sideB = argvtod(argv[2]);
+        double result = area_rect(sideA, sideB);
+        printf("%lf\n", result);
+        return 0;
+    }
+
+    else
+    {
+        // invalid argument
+        fprintf(stderr, "Switch '%s' si not valid.\n", argv[0]);
+        return E_ARGS;
+    }
+
+    return 0;
+}
+
+int cmd_perimeter(int argc, char **argv)
+{
+    return 0;
+}
+
+int cmd_angle(int argc, char **argv)
+{
+    return 0;
+}
+
+int cmd_midpoint(int argc, char **argv)
+{
+    return 0;
+}
+
+void area_help(void)
+{
+    return;
+}
+
+void perimeter_help(void)
+{
+    return;
+}
+
+void angle_help(void)
+{
+    return;
+}
+
+void midpoint_help(void)
+{
+    return;
+}

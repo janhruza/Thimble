@@ -10,6 +10,10 @@ enum
 {
     COM_DIST,       // Distance between two vectors in the 2D plane.
     COM_DIST3,      // Distance between two vectors in the 3D plane.
+    COM_AREA,
+    COM_PERIMETER,
+    COM_ANGLE,
+    COM_MIDPOINT,
     COM_LAST        // Last option, used for bounds checking.
 };
 
