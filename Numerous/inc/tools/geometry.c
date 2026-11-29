@@ -168,6 +168,32 @@ int cmd_perimeter(int argc, char **argv)
 
 int cmd_angle(int argc, char **argv)
 {
+    // angle p1x p1y p2x p2y [unit] 4-5 args
+    
+    if (argc < 4) return E_ARGC;
+    double coords[4] = {0};
+    
+    for (int i = 0; i < 4; ++i)
+    {
+        coords[i] = argvtod(argv[i]);
+    }
+
+    enum eAngleUnit unit = ANGLE_DEG;
+    if (argc == 5)
+    {
+        if (strcmp(argv[4], "rad") == 0)
+        {
+            unit = ANGLE_RAD;
+        }
+
+        else
+        {
+            unit = ANGLE_DEG;
+        }
+    }
+
+    double result = angle_vector(coords[0], coords[1], coords[2], coords[3], unit);
+    printf("%lf\n", result);
     return 0;
 }
 

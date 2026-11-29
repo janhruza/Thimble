@@ -6,7 +6,7 @@
 #ifndef COMMANDS_H
 #define COMMANDS_H
 
-enum
+enum eCommands
 {
     COM_DIST,       // Distance between two vectors in the 2D plane.
     COM_DIST3,      // Distance between two vectors in the 3D plane.
