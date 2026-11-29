@@ -114,12 +114,56 @@ int cmd_area(int argc, char **argv)
         return E_ARGS;
     }
 
-    return 0;
+    return E_GENERIC;
 }
 
 int cmd_perimeter(int argc, char **argv)
 {
-    return 0;
+    // perimeter circle radius      2 args
+    // perimeter square side        2 args
+    // perimeter rect sideA sideB   3 args
+
+    if (argc < 2) return E_ARGC;
+    
+    if (strcmp(argv[0], "circle") == 0)
+    {
+        double radius = argvtod(argv[1]);
+        double perimeter = perimeter_circle(radius);
+        printf("%lf\n", perimeter);
+        return 0;
+    }
+
+    else if (strcmp(argv[0], "square") == 0)
+    {
+        double side = argvtod(argv[1]);
+        double perimeter = perimeter_square(side);
+        printf("%lf\n", perimeter);
+        return 0;
+    }
+
+    else if (strcmp(argv[0], "rect") == 0)
+    {
+        // 3 args required
+        if (argc != 3)
+        {
+            fprintf(stderr, "Rectangle needs two arguments: side A, sideB, but only sideA was provided.\n");
+            return E_ARGC;
+        }
+
+        double sideA = argvtod(argv[1]);
+        double sideB = argvtod(argv[2]);
+        double perimeter = perimeter_rect(sideA, sideB);
+        printf("%lf\n", perimeter);
+        return 0;
+    }
+
+    else
+    {
+        fprintf(stderr, "Switch '%s' is not valid.\n", argv[0]);
+        return E_ARGS;
+    }
+
+    return E_GENERIC;
 }
 
 int cmd_angle(int argc, char **argv)
@@ -134,20 +178,24 @@ int cmd_midpoint(int argc, char **argv)
 
 void area_help(void)
 {
+    // TODO add description
     return;
 }
 
 void perimeter_help(void)
 {
+    // TODO add description
     return;
 }
 
 void angle_help(void)
 {
+    // TODO add description
     return;
 }
 
 void midpoint_help(void)
 {
+    // TODO add description
     return;
 }
