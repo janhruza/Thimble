@@ -29,4 +29,7 @@ double dist3(int p1x, int p1y, int p1z, int p2x, int p2y, int p2z);
 
 void dist_help(void);
 
+int dist_prog(int argc, char **argv);
+int dist3_prog(int argc, char **argv);
+
 #endif

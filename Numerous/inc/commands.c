@@ -1,0 +1,22 @@
+#include "commands.h"
+#include <string.h>
+
+#include "dist.h"
+
+struct sCommand commands[COM_LAST] = {
+    { .command = "dist", .req_argc = 4, .action = dist_prog },
+    { .command = "dist3", .req_argc = 6, .action = dist3_prog },
+};
+
+struct sCommand *find_command(char *command)
+{
+    for (int i = 0; i < COM_LAST; ++i)
+    {
+        if (strcmp(commands[i].command, command) == 0)
+        {
+            return &commands[i];
+        }
+    }
+
+    return NULL;
+}

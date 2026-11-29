@@ -7,6 +7,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "inc/commands.h"
+
 void PrintHelp(const char *prog)
 {
     fprintf(stderr, "%s: No arguments passed.\nUse %s -h or --help for help.\n", prog, prog);
@@ -39,17 +41,46 @@ int main(int argc, char **argv)
 
             else
             {
-                InvalidSwitch(argv[0], argv[1]);
+                struct sCommand *command = find_command(argv[1]);
+                if (command == NULL)
+                {
+                    fprintf(stderr, "%s: Command '%s' was not found.\n", argv[0], argv[1]);
+                    return EXIT_FAILURE;
+                }
+
+                else
+                {
+                    fprintf(stderr, "%s: Invalid arguments. Command '%s' takes %d arguments.\n", argv[0], argv[1], command->req_argc);
+                    return EXIT_FAILURE;
+                }
+
+                // extra return, just in case
                 return EXIT_FAILURE;
             }
         }
 
         default:
         {
-            // any other argument count
-            return EXIT_FAILURE;
+            struct sCommand *command = find_command(argv[1]);
+            if (command == NULL)
+            {
+                fprintf(stderr, "%s: Command '%s' was not found.\n", argv[0], argv[1]);
+                return EXIT_FAILURE;
+            }
+
+            if (argc - 1 != command->req_argc)
+            {
+                fprintf(stderr, "%s: Invalid arguments. Command %s expects %d arguments.\n", argv[0], argv[1], command->req_argc);
+                return EXIT_FAILURE;
+            }
+
+            else
+            {
+                return command->action(argc - 1, argv+1);
+            }
         }
     }
 
+    // extra return
     return EXIT_SUCCESS;
 }
