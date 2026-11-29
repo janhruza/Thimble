@@ -21,6 +21,7 @@ struct sCommand
     char* command;                          // Representing the command line switch.
     int req_argc;                           // Representing the number of required arguments.
     int (*action)(int argc, char **argv);   // Representing the pointer to the command method itself.
+    void (*help)();                         // Representing the help function for the given command.
 };
 
 /**

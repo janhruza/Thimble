@@ -4,8 +4,8 @@
 #include "dist.h"
 
 struct sCommand commands[COM_LAST] = {
-    { .command = "dist", .req_argc = 4, .action = dist_prog },
-    { .command = "dist3", .req_argc = 6, .action = dist3_prog },
+    { .command = "dist", .req_argc = 4, .action = dist_prog, .help = dist_help },
+    { .command = "dist3", .req_argc = 6, .action = dist3_prog, .help = dist_help },
 };
 
 struct sCommand *find_command(char *command)

@@ -69,7 +69,19 @@ int main(int argc, char **argv)
                 return EXIT_FAILURE;
             }
 
-            if (argc - 2 != command->req_argc)
+            // remove the app and command from the args list
+            // and pass the rest to the sub command
+            int nargc = argc - 2;
+            char **args = argv + 2;
+
+            if (nargc == 1 && (strcmp(args[0], "-h") == 0 || strcmp(args[0], "--help") == 0))
+            {
+                // show help command for the given command
+                command->help();
+                return EXIT_SUCCESS;
+            }
+
+            else if (nargc != command->req_argc)
             {
                 fprintf(stderr, "%s: Invalid arguments. Command '%s' expects %d arguments.\n", argv[0], argv[1], command->req_argc);
                 return EXIT_FAILURE;
@@ -77,10 +89,7 @@ int main(int argc, char **argv)
 
             else
             {
-                // remove the app and command from the args list
-                // and pass the rest to the sub command
-                int nargc = argc - 2;
-                char **args = argv + 2;
+                // argc is ok, run the command
                 int result = command->action(nargc, args);
 
                 if (result != 0)
