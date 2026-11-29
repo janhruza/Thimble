@@ -10,6 +10,7 @@ A collection of small, practical command-line tools written in C. Each tool take
 | [Bodymetric](Bodymetric/README.md) | Calculates body mass index (BMI) and its category | `bmi <weight_kg> <height_cm>` |
 | [Flipside](Flipside/README.md) | Flips a coin and prints heads or tails | `coin` |
 | [Morsel](Morsel/README.md) | Encodes text to Morse code and decodes it back | `morse <text>` / `morse -d <morse>` |
+| [Numerous](Numerous/README.md) | Small command-line calculator, with the first argument selecting the calculation | `calc <command> [arguments...]` |
 
 More tools will be added over time.
 
