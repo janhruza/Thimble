@@ -1,5 +1,5 @@
 #include "dist.h"
-#include "error.h"
+#include "../error.h"
 
 #include <math.h>
 #include <stdio.h>

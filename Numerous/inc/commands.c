@@ -1,7 +1,7 @@
 #include "commands.h"
 #include <string.h>
 
-#include "dist.h"
+#include "tools/dist.h"
 
 struct sCommand commands[COM_LAST] = {
     { .command = "dist", .req_argc = 4, .action = dist_prog, .help = dist_help },
