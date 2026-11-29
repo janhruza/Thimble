@@ -1,8 +1,11 @@
 #include "dist.h"
+#include "error.h"
 
 #include <math.h>
 #include <stdio.h>
 #include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 double dist(int p1x, int p1y, int p2x, int p2y)
 {
@@ -28,12 +31,33 @@ void dist_help(void)
 
 int dist_prog(int argc, char **argv)
 {
-    if (argc != 4) return INT_MIN;
+    if (argc != 4)
+    {
+        return E_ARGC;
+    }
+
+    int coords[4] =  {0};
+    for (int i = 0; i < argc; ++i)
+    {
+        coords[i] = atoi(argv[i]);
+    }
+
+    double result = dist(coords[0], coords[1], coords[2], coords[3]);
+    printf("%lf\n", result);
     return 0;
 }
 
 int dist3_prog(int argc, char **argv)
 {
     if (argc != 6) return INT_MIN;
+
+    int coords[6] = {0};
+    for (int i = 0; i < argc; ++i)
+    {
+        coords[i] = atoi(argv[i]);
+    }
+
+    double result = dist3(coords[0], coords[1], coords[2], coords[3], coords[4], coords[5]);
+    printf("%lf\n", result);
     return 0;
 }

@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "inc/commands.h"
+#include "inc/error.h"
 
 void PrintHelp(const char *prog)
 {
@@ -68,15 +69,28 @@ int main(int argc, char **argv)
                 return EXIT_FAILURE;
             }
 
-            if (argc - 1 != command->req_argc)
+            if (argc - 2 != command->req_argc)
             {
-                fprintf(stderr, "%s: Invalid arguments. Command %s expects %d arguments.\n", argv[0], argv[1], command->req_argc);
+                fprintf(stderr, "%s: Invalid arguments. Command '%s' expects %d arguments.\n", argv[0], argv[1], command->req_argc);
                 return EXIT_FAILURE;
             }
 
             else
             {
-                return command->action(argc - 1, argv+1);
+                // remove the app and command from the args list
+                // and pass the rest to the sub command
+                int nargc = argc - 2;
+                char **args = argv + 2;
+                int result = command->action(nargc, args);
+
+                if (result != 0)
+                {
+                    char* error = get_error(result);
+                    fprintf(stderr, "%s: %s\n", argv[0], error);
+                    return result;
+                }
+
+                return EXIT_SUCCESS;
             }
         }
     }
