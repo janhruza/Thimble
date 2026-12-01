@@ -264,7 +264,13 @@ int cmd_midpoint(int argc, char **argv)
 
 void area_help(void)
 {
-    // TODO add description
+    printf("Calculates the area of the given shape.\n" \
+           "Usage: area shape [arguments]\n\n" \
+           "Available shapes (and arguments): \n" \
+           "  circle    [radius]\n" \
+           "  square    [sideA]\n" \
+           "  rect      [sideA] [sideB]\n\nExample use to calculate area of a rectangle:\n" \
+           "  [app] area rect 10 20\n");
     return;
 }
 
