@@ -269,14 +269,20 @@ void area_help(void)
            "Available shapes (and arguments): \n" \
            "  circle    [radius]\n" \
            "  square    [sideA]\n" \
-           "  rect      [sideA] [sideB]\n\nExample use to calculate area of a rectangle:\n" \
+           "  rect      [sideA] [sideB]\n\nExample use to calculate the area of a rectangle:\n" \
            "  [app] area rect 10 20\n");
     return;
 }
 
 void perimeter_help(void)
 {
-    // TODO add description
+    printf("Calculates the perimeter of the given shape.\n" \
+           "Usage: perimeter shape [arguments]\n\n" \
+           "Available shapes (and arguments): \n" \
+           "  circle    [radius]\n" \
+           "  square    [sideA]\n" \
+           "  rect      [sideA] [sideB]\n\nExample use to calculate the perimeter of a rectangle:\n" \
+           "  [app] perimeter rect 10 20\n");
     return;
 }
 
