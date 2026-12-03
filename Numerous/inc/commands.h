@@ -16,6 +16,14 @@ enum eCommands
     COM_ANGLE3,     // Angle between two vectors in the 3D space.
     COM_MIDPOINT,   // Midpoint between two vectors in the 2D space.
     COM_MIDPOINT3,  // Midpoint between two vectors in the 3D space.
+    COM_ADD,
+    COM_SUB,
+    COM_MUL,
+    COM_DIV,
+    COM_MEAN,
+    COM_MED,
+    COM_MIN,
+    COM_MAX,
     COM_LAST        // Last option, used for bounds checking.
 };
 
