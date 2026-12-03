@@ -10,12 +10,12 @@ enum eCommands
 {
     COM_DIST,       // Distance between two vectors in the 2D plane.
     COM_DIST3,      // Distance between two vectors in the 3D plane.
-    COM_AREA,
-    COM_PERIMETER,
-    COM_ANGLE,
-    COM_ANGLE3,
-    COM_MIDPOINT,
-    COM_MIDPOINT3,
+    COM_AREA,       // Area of a certain shape.
+    COM_PERIMETER,  // Perimeter of a certain shape.
+    COM_ANGLE,      // Angle between two vectors in the 2D space.
+    COM_ANGLE3,     // Angle between two vectors in the 3D space.
+    COM_MIDPOINT,   // Midpoint between two vectors in the 2D space.
+    COM_MIDPOINT3,  // Midpoint between two vectors in the 3D space.
     COM_LAST        // Last option, used for bounds checking.
 };
 
