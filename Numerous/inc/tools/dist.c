@@ -43,7 +43,7 @@ int dist_prog(int argc, char **argv)
     }
 
     double result = dist(coords[0], coords[1], coords[2], coords[3]);
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
@@ -58,6 +58,6 @@ int dist3_prog(int argc, char **argv)
     }
 
     double result = dist3(coords[0], coords[1], coords[2], coords[3], coords[4], coords[5]);
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }

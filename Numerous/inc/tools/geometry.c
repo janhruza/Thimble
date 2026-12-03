@@ -116,7 +116,7 @@ int cmd_area(int argc, char **argv)
     {
         double r = argvtod(argv[1]);
         double result = area_circle(r);
-        printf("%lf\n", result);
+        printf("%g\n", result);
         return 0;
     }
 
@@ -124,7 +124,7 @@ int cmd_area(int argc, char **argv)
     {
         double side = argvtod(argv[1]);
         double result = area_square(side);
-        printf("%lf\n", result);
+        printf("%g\n", result);
         return 0;
     }
 
@@ -139,7 +139,7 @@ int cmd_area(int argc, char **argv)
         double sideA = argvtod(argv[1]);
         double sideB = argvtod(argv[2]);
         double result = area_rect(sideA, sideB);
-        printf("%lf\n", result);
+        printf("%g\n", result);
         return 0;
     }
 
@@ -165,7 +165,7 @@ int cmd_perimeter(int argc, char **argv)
     {
         double radius = argvtod(argv[1]);
         double perimeter = perimeter_circle(radius);
-        printf("%lf\n", perimeter);
+        printf("%g\n", perimeter);
         return 0;
     }
 
@@ -173,7 +173,7 @@ int cmd_perimeter(int argc, char **argv)
     {
         double side = argvtod(argv[1]);
         double perimeter = perimeter_square(side);
-        printf("%lf\n", perimeter);
+        printf("%g\n", perimeter);
         return 0;
     }
 
@@ -189,7 +189,7 @@ int cmd_perimeter(int argc, char **argv)
         double sideA = argvtod(argv[1]);
         double sideB = argvtod(argv[2]);
         double perimeter = perimeter_rect(sideA, sideB);
-        printf("%lf\n", perimeter);
+        printf("%g\n", perimeter);
         return 0;
     }
 
@@ -232,7 +232,7 @@ int cmd_angle(int argc, char **argv)
     }
 
     double result = angle_vector(coords[0], coords[1], coords[2], coords[3], unit);
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
@@ -265,7 +265,7 @@ int cmd_angle3(int argc, char **argv)
     }
 
     double result = angle_vector3(coords[0], coords[1], coords[2], coords[3], coords[4], coords[5], unit);
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
@@ -283,7 +283,7 @@ int cmd_midpoint(int argc, char **argv)
 
     double mx, my;
     vector_midpoint(coords[0], coords[1], coords[2], coords[3], &mx, &my);
-    printf("P = (%lf, %lf)\n", mx, my);
+    printf("P = (%g, %g)\n", mx, my);
     return 0;
 }
 
@@ -301,7 +301,7 @@ int cmd_midpoint3(int argc, char **argv)
 
     double mx, my, mz;
     vector_midpoint3(coords[0], coords[1], coords[2], coords[3], coords[4], coords[5], &mx, &my, &mz);
-    printf("P = (%lf, %lf, %lf)\n", mx, my, mz);
+    printf("P = (%g, %g, %g)\n", mx, my, mz);
     return 0;
 }
 

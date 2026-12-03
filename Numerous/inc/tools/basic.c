@@ -108,7 +108,7 @@ int cmd_mul(int argc, char **argv)
         result *= val;
     }
 
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
@@ -123,7 +123,7 @@ int cmd_div(int argc, char **argv)
         result /= val;
     }
 
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
@@ -138,7 +138,7 @@ int cmd_add(int argc, char **argv)
         sum += value;
     }
 
-    printf("%lf\n", sum);
+    printf("%g\n", sum);
     return 0;
 }
 
@@ -153,7 +153,7 @@ int cmd_sub(int argc, char **argv)
         sum -= value;
     }
 
-    printf("%lf\n", sum);
+    printf("%g\n", sum);
     return 0;
 }
 
@@ -168,7 +168,7 @@ int cmd_mean(int argc, char **argv)
     }
 
     double result = mean(argc, values);
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
@@ -183,7 +183,7 @@ int cmd_median(int argc, char **argv)
     }
 
     double result = median(argc, values);
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
@@ -198,7 +198,7 @@ int cmd_min(int argc, char **argv)
     }
 
     double result = min(argc, values);
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
@@ -213,7 +213,7 @@ int cmd_max(int argc, char **argv)
     }
 
     double result = max(argc, values);
-    printf("%lf\n", result);
+    printf("%g\n", result);
     return 0;
 }
 
