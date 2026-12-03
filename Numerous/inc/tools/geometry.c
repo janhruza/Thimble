@@ -288,7 +288,21 @@ void perimeter_help(void)
 
 void angle_help(void)
 {
-    // TODO add description
+    printf("Calculates the angle between two vectors.\n" \
+           "Usage angle [arguments]; or\n" \
+           "      angle3 [arguments]\n\n" \
+           "This command support two types of vectors:\n" \
+           "  vector  - Vectors in 2-D space\n" \
+           "  vector3 - Vectors in 3-D space\n\n" \
+           "Usage:\n" \
+           "  [app] angle p1x p1y p2x p2y\n" \
+           "  [app] angle3 p1x p1y p1z p2x p2y p2z\n\nwhere:\n" \
+           "  p1x - The X coordinate of the first point\n" \
+           "  p1y - The Y coordinate of the first point\n" \
+           "  p1z - The Z coordinate of the first point\n" \
+           "  p2x - The X coordinate of the second point\n" \
+           "  p2y - The Y coordinate of the second point\n" \
+           "  p2z - The Z coordinate of the second point\n");
     return;
 }
 
