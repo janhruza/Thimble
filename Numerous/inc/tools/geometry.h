@@ -22,14 +22,15 @@ double perimeter_rect(double a, double b);
 double angle_vector(double p1x, double p1y, double p2x, double p2y, enum eAngleUnit unit);
 double angle_vector3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z, enum eAngleUnit unit);
 
-double vector_midpoint(double p1x, double p1y, double p2x, double p2y);
-double vector_midpoint3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z);
+int vector_midpoint(double p1x, double p1y, double p2x, double p2y, double *mx, double *my);
+int vector_midpoint3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z, double *mx, double *my, double *mz);
 
 int cmd_area(int argc, char **argv);
 int cmd_perimeter(int argc, char **argv);
 int cmd_angle(int argc, char **argv);
 int cmd_angle3(int argc, char **argv);
 int cmd_midpoint(int argc, char **argv);
+int cmd_midpoint3(int argc, char **argv);
 
 void area_help(void);
 void perimeter_help(void);

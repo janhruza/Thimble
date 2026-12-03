@@ -88,8 +88,20 @@ double angle_vector3(double p1x, double p1y, double p1z, double p2x, double p2y,
     }
 }
 
-double vector_midpoint(double p1x, double p1y, double p2x, double p2y);
-double vector_midpoint3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z);
+int vector_midpoint(double p1x, double p1y, double p2x, double p2y, double *mx, double *my)
+{
+    *mx = (p1x + p2x) / 2.0;
+    *my = (p1y + p2y) / 2.0;
+    return 0;
+}
+
+int vector_midpoint3(double p1x, double p1y, double p1z, double p2x, double p2y, double p2z, double *mx, double *my, double *mz)
+{
+    *mx = (p1x + p2x) / 2.0;
+    *my = (p1y + p2y) / 2.0;
+    *mz = (p1z + p2z) / 2.0;
+    return 0;
+}
 
 int cmd_area(int argc, char **argv)
 {
@@ -259,6 +271,37 @@ int cmd_angle3(int argc, char **argv)
 
 int cmd_midpoint(int argc, char **argv)
 {
+    // midpoint p1x p1y p2x p2y -> 4 args
+    if (argc != 4) return E_ARGC;
+    const int size = 4;
+    double coords[size];
+
+    for (int i = 0; i < size; ++i)
+    {
+        coords[i] = argvtod(argv[i]);
+    }
+
+    double mx, my;
+    vector_midpoint(coords[0], coords[1], coords[2], coords[3], &mx, &my);
+    printf("P = (%lf, %lf)\n", mx, my);
+    return 0;
+}
+
+int cmd_midpoint3(int argc, char **argv)
+{
+    // midpoint p1x p1y p1z p2x p2y p2z -> 6 args
+    if (argc != 6) return E_ARGC;
+    const int size = 6;
+    double coords[size];
+
+    for (int i = 0; i < size; ++i)
+    {
+        coords[i] = argvtod(argv[i]);
+    }
+
+    double mx, my, mz;
+    vector_midpoint3(coords[0], coords[1], coords[2], coords[3], coords[4], coords[5], &mx, &my, &mz);
+    printf("P = (%lf, %lf, %lf)\n", mx, my, mz);
     return 0;
 }
 
@@ -308,6 +351,20 @@ void angle_help(void)
 
 void midpoint_help(void)
 {
-    // TODO add description
+    printf("Calculates the exact midpoint between two vectors.\n" \
+           "Usage: [app] [command] [args...]\n\n" \
+           "Available command versions:\n" \
+           "  midpoint  - Midpoint in the 2D space\n" \
+           "  midpoint3 - Midpoint in the 3D space\n\n" \
+           "List of arguments:\n" \
+           "  p1x - The X coordinate of the first point\n" \
+           "  p1y - The Y coordinate of the first point\n" \
+           "  p1z - The Z coordinate of the first point\n" \
+           "  p2x - The X coordinate of the second point\n" \
+           "  p2y - The Y coordinate of the second point\n" \
+           "  p2z - The Z coordinate of the second point\n\n" \
+           "Example usage:\n" \
+           "  [app] midpoint 1 2 3 4      -> P = (2, 3)\n" \
+           "  [app] midpoint3 1 2 3 4 5 6 -> P = (2.5, 3.5, 4.5)\n");
     return;
 }

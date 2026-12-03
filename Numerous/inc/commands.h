@@ -13,7 +13,9 @@ enum eCommands
     COM_AREA,
     COM_PERIMETER,
     COM_ANGLE,
+    COM_ANGLE3,
     COM_MIDPOINT,
+    COM_MIDPOINT3,
     COM_LAST        // Last option, used for bounds checking.
 };
 
