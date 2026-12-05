@@ -12,8 +12,16 @@
 
 void PrintHelp(const char *prog)
 {
-    fprintf(stderr, "%s: No arguments passed.\nUse %s -h or --help for help.\n", prog, prog);
-    return;
+    printf("Usage: %s <command> [arguments...]\n\n", prog);
+    printf("Available commands:\n");
+
+    size_t count = sizeof(commands) / sizeof(commands[0]);
+    for (size_t i = 0; i < count; ++i)
+    {
+        printf("  %s\n", commands[i].command);
+    }
+
+    printf("\nRun '%s <command> -h' for help on a specific command.\n", prog);
 }
 
 void InvalidSwitch(const char *prog, const char *arg)
